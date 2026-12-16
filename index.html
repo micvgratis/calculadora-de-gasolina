@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calculadora de gasolina para compartir coche | Gasolina a medias</title>
+<meta name="description" content="Calcula cuánto cuesta la gasolina de un viaje y cuánto paga cada persona. Reparto por kilómetros, peajes por tramo, ida y vuelta y resumen para WhatsApp. Gratis y sin registro.">
+<link rel="canonical" href="https://micvgratis.github.io/calculadora-de-gasolina/">
+<meta name="theme-color" content="#1d2026">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gasolina a medias: calculadora para compartir coche">
+<meta property="og:description" content="Cuánto paga cada uno de la gasolina y los peajes de un viaje.">
+<meta property="og:url" content="https://micvgratis.github.io/calculadora-de-gasolina/">
+<meta property="og:image" content="https://micvgratis.github.io/calculadora-de-gasolina/icons/og.png">
+<meta property="og:locale" content="es_ES">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Gasolina a medias","url":"https://micvgratis.github.io/calculadora-de-gasolina/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android, iOS","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Calculadora para repartir la gasolina y los peajes de un viaje en coche entre varias personas."}
+</script>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="36" height="36"><b>Gasolina a medias</b></a>
+  <h1>Calculadora de gasolina para compartir coche</h1>
+  <p class="sub web-only">Pon los kilómetros, el consumo y el precio del litro y verás al momento cuánto paga cada uno.</p>
+  <div class="pump" aria-live="polite">
+   <div class="row"><span class="lab" id="lbl">Cada persona paga</span><span class="lab" id="nPay"></span></div>
+   <div class="num big" id="each">0,00 €</div>
+   <hr>
+   <div class="row"><span class="lab">Total del viaje</span><span class="num mid" id="total">0,00 €</span></div>
+   <div class="row"><span class="lab" id="fuelLab">Gasolina</span><span class="num sm" id="fuel">0,00 €</span></div>
+   <div class="row" id="tollRow" hidden><span class="lab">Peajes y parking</span><span class="num sm" id="tollSum">0,00 €</span></div>
+   <hr>
+   <div class="who" id="who"></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="card">
+  <h2>El viaje</h2>
+  <div class="grid">
+   <label>Distancia<div class="in"><input id="km" type="number" inputmode="decimal" min="0" step="any" value="240"><span>km</span></div></label>
+   <label>Consumo<div class="in"><input id="cons" type="number" inputmode="decimal" min="0" step="any" value="6.5"><span>L/100 km</span></div></label>
+   <label>Precio combustible<div class="in"><input id="price" type="number" inputmode="decimal" min="0" step="any" value="1.55"><span>€/L</span></div></label>
+  </div>
+  <label class="tog"><input id="round" type="checkbox"> Ida y vuelta (doble distancia)</label>
+  <div class="chips" aria-label="Consumo típico">
+   <button type="button" data-c="5">Pequeño · 5 L</button>
+   <button type="button" data-c="6.5">Compacto · 6,5 L</button>
+   <button type="button" data-c="8">SUV · 8 L</button>
+   <button type="button" data-c="10">Furgoneta · 10 L</button>
+  </div>
+  <p class="hint">Valores de ejemplo: cámbialos por los de tu coche y el precio de tu gasolinera.</p>
+ </section>
+
+ <section class="card">
+  <h2>Quién va en el coche</h2>
+  <div class="people" id="people"></div>
+  <p class="hint" style="margin:0 0 10px">La primera persona de la lista es quien conduce. Deja los km vacíos si la persona hace todo el viaje. Si solo hace una parte, pon sus km (de ida, o de ida y vuelta si está marcada esa opción) y pagará la gasolina en proporción a lo que viaja.</p>
+  <button type="button" class="add" id="add">+ Añadir persona</button>
+  <label class="tog"><input id="drvFree" type="checkbox"> El conductor no paga (la primera persona de la lista)</label>
+ </section>
+
+ <section class="card">
+  <h2>Peajes y parking</h2>
+  <div class="tolls" id="tolls"></div>
+  <p class="hint" style="margin:0 0 10px">Cada peaje se reparte a partes iguales solo entre quienes iban en el coche en ese momento. Toca un nombre para quitarlo o volver a ponerlo. Si el importe es 0 o está vacío, no se cuenta.</p>
+  <button type="button" class="add" id="addT">+ Añadir peaje o parking</button>
+ </section>
+
+ <div class="act">
+  <button type="button" class="b1" id="share">Compartir</button>
+  <button type="button" class="b2" id="saveTrip">Guardar viaje</button>
+  <button type="button" class="b3" id="reset">Empezar de nuevo</button>
+ </div>
+ <p id="msg" role="status"></p>
+
+ <section class="card" id="tripsBox" hidden>
+  <h2>Mis viajes guardados</h2>
+  <div class="trips" id="trips"></div>
+  <p class="hint">Se guardan solo en este dispositivo.</p>
+ </section>
+
+ <div class="ad web-only" id="ad1"></div>
+
+ <article class="text web-only" id="guia">
+  <h2>Cómo se calcula la gasolina de un viaje</h2>
+  <p>La cuenta tiene tres datos: los kilómetros, lo que gasta el coche y lo que cuesta el litro.</p>
+  <p><b>Litros = kilómetros × consumo ÷ 100</b><br><b>Coste = litros × precio del litro</b></p>
+  <p>Ejemplo: un viaje de 240 km en un coche que gasta 6,5 L/100 km usa 15,6 litros. A 1,55 €/L son 24,18 €. Si vais tres personas, cada una paga 8,06 €.</p>
+
+  <h3>¿Cuánto gasta mi coche?</h3>
+  <p>El dato más fiable es el del ordenador de a bordo o el que tú mismo calculas al llenar el depósito: anota los kilómetros, llena hasta arriba la siguiente vez y divide los litros que entran entre los km recorridos, por 100. Si no lo sabes, estos valores orientativos en carretera te sirven para empezar:</p>
+  <div class="bars" aria-label="Consumo orientativo por tipo de coche">
+   <div><span>Pequeño</span><i style="width:42%"></i><span>4,5–5,5 L</span></div>
+   <div><span>Compacto</span><i style="width:54%"></i><span>5,5–7 L</span></div>
+   <div><span>SUV</span><i style="width:67%"></i><span>7–8,5 L</span></div>
+   <div><span>Furgoneta</span><i style="width:84%"></i><span>9–11 L</span></div>
+  </div>
+  <p class="hint">Valores aproximados; el consumo sube con velocidad alta, aire acondicionado, carga o ciudad.</p>
+
+  <h3>Formas justas de repartir</h3>
+  <ul>
+   <li><b>A partes iguales</b>: lo más sencillo cuando todos hacen el viaje completo.</li>
+   <li><b>Por kilómetros</b>: quien se sube o se baja a mitad de camino paga solo la parte que viaja. Pon sus km en la lista.</li>
+   <li><b>Peajes por tramo</b>: un peaje lo pagan quienes iban en el coche al pasar por él.</li>
+   <li><b>El conductor no paga</b>: algunos grupos lo prefieren porque pone el coche, el desgaste y el seguro.</li>
+  </ul>
+
+  <h3>Preguntas frecuentes</h3>
+  <details><summary>¿Incluye el desgaste del coche?</summary><p>No, solo el combustible, los peajes y el parking. Si queréis compensar el desgaste, podéis añadirlo como un gasto más en la sección de peajes y parking.</p></details>
+  <details><summary>¿Sirve para coches diésel o eléctricos?</summary><p>Sí para diésel: pon su consumo y su precio por litro. Para un eléctrico, escribe el consumo en kWh/100 km y el precio del kWh en lugar del litro; la cuenta es la misma.</p></details>
+  <details><summary>¿Se guardan mis datos?</summary><p>Los datos del viaje se guardan solo en tu navegador o en tu móvil para que no tengas que escribirlos otra vez. No los enviamos a ningún servidor.</p></details>
+  <details><summary>¿Dónde veo el precio actual del combustible?</summary><p>En la propia gasolinera o en el geoportal oficial de precios de carburantes del Ministerio, que compara estaciones cercanas.</p></details>
+ </article>
+
+ <div class="ad web-only" id="ad2"></div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <nav>
+   <a href="sobre.html">Quiénes somos y contacto</a>
+   <a href="privacidad.html">Privacidad y cookies</a>
+   <a href="aviso-legal.html">Aviso legal</a>
+   <a href="#" id="consentLink" hidden>Preferencias de cookies</a>
+  </nav>
+  <div>© <span id="y"></span> Gasolina a medias</div>
+ </div>
+</footer>
+
+<script src="vendor/capacitor.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
