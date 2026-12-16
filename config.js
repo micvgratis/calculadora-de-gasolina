@@ -3,9 +3,8 @@
 // ============================================================
 window.GAM_CONFIG = {
   // --- WEB (Google AdSense) ---------------------------------
-  // Tu ID de editor, lo ves en AdSense > Cuenta. Ejemplo: "ca-pub-1234567890123456"
-  // Mientras esté vacío NO se carga ningún anuncio.
-  adsenseClient: "",
+  // Tu ID de editor (el mismo que en micvgratis.github.io/ads.txt)
+  adsenseClient: "ca-pub-2453913628416113",
   // IDs de los bloques de anuncios que crees en AdSense > Anuncios > Por bloque de anuncios.
   // Si los dejas vacíos y tienes activados los "Anuncios automáticos", Google los coloca solo.
   adsenseSlots: { ad1: "", ad2: "" },
