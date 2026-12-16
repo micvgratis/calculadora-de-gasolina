@@ -1,6 +1,6 @@
 // Guarda la calculadora para que funcione sin conexión (solo en la web).
-const C = 'gam-v2';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'vendor/capacitor.js', 'manifest.webmanifest',
+const C = 'gam-v3';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'install.js', 'config.js', 'vendor/capacitor.js', 'manifest.webmanifest',
   'privacidad.html', 'aviso-legal.html', 'sobre.html', 'icons/icon-192.png',
   'fonts/barlow-latin-400-normal.woff2', 'fonts/barlow-latin-600-normal.woff2',
   'fonts/barlow-condensed-latin-600-normal.woff2', 'fonts/barlow-condensed-latin-800-normal.woff2'];
