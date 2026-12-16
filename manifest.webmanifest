@@ -1,0 +1,16 @@
+{
+  "name": "Gasolina a medias",
+  "short_name": "Gasolina",
+  "description": "Calcula cuánto paga cada uno de la gasolina y los peajes de un viaje.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d2026",
+  "theme_color": "#1d2026",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
