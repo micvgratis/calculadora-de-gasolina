@@ -186,7 +186,8 @@ $('y').textContent = new Date().getFullYear();
 const saved = store.get(KEY);
 if (saved && Array.isArray(saved.people)) s = migrate(saved);
 fill(); drawTrips();
-
+const q = new URLSearchParams(location.search);
+if (q.get('km')) { s.km = q.get('km'); fill(); }
 /* ---------- Anuncios ---------- */
 function webAds(){
   const client = (CFG.adsenseClient || '').trim();
