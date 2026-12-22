@@ -74,6 +74,7 @@ function summary(){
     const det = r.t[i] > 0.004 ? ` → gasolina ${eur(r.g[i])} + peaje ${eur(r.t[i])}` : '';
     lines.push(`${nm(p,i)}${part}: ${eur(r.tot[i])}${det}`);
   });
+    lines.push('', 'Calculado gratis con Gasolina a medias 👉 https://micvgratis.github.io/calculadora-de-gasolina/');
   return lines.join('\n');
 }
 
